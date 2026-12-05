@@ -1,57 +1,76 @@
 
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MFPL - Mohishamura Football Premier League</title>
 <style>
+*{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f2f6f3;color:#183326}
-header{background:#10452d;color:white;text-align:center;padding:30px 12px}
-header h1{font-size:38px;margin:0}
-nav{background:#17633e;padding:15px;text-align:center}
-nav a{color:white;margin:8px;text-decoration:none}
-main{max-width:900px;margin:25px auto;padding:15px}
+header{background:#10452d;color:white;text-align:center;padding:35px 15px}
+header h1{font-size:34px;margin:5px}
+nav{background:#07351f;padding:14px;text-align:center}
+nav a{color:white;text-decoration:none;margin:8px;display:inline-block}
+main{max-width:950px;margin:25px auto;padding:15px}
 section{background:white;padding:22px;margin:18px 0;border-radius:12px}
 h2{color:#17633e}
-footer{text-align:center;padding:25px;background:#10452d;color:white}
+.btn{display:inline-block;background:#16834b;color:white;padding:13px 22px;text-decoration:none;border-radius:8px;margin:8px 5px}
+.btn:hover{background:#0b5a32}
+footer{text-align:center;background:#10452d;color:white;padding:22px}
 </style>
 </head>
 <body>
+
 <header>
 <h1>🏆 MFPL</h1>
 <h3>Mohishamura Football Premier League</h3>
 <p>Official Football Tournament Website</p>
 </header>
+
 <nav>
+<a href="#home">Home</a>
 <a href="#teams">Teams</a>
 <a href="#players">Players</a>
-<a href="#matches">Matches</a>
-<a href="#registration">Registration</a>
-<a href="admin.html">Admin</a>
+<a href="#fixtures">Fixtures</a>
+<a href="registration.html">Registration</a>
 </nav>
-<main>
-<section>
+
+<main id="home">
+
+<section style="text-align:center">
 <h2>Welcome to MFPL</h2>
 <p>মহিষামুড়া ফুটবল প্রিমিয়ার লিগের অফিসিয়াল ওয়েবসাইটে স্বাগতম।</p>
+<a class="btn" href="registration.html">⚽ Player Registration</a>
 </section>
+
 <section id="teams">
-<h2>⚽ Our Teams</h2>
-<p>টুর্নামেন্টের দলগুলোর তথ্য এখানে প্রকাশিত হবে।</p>
+<h2>🏆 Participating Teams</h2>
+<p>টুর্নামেন্টের অংশগ্রহণকারী দলগুলোর তথ্য এখানে প্রকাশ করা হবে।</p>
 </section>
+
 <section id="players">
-<h2>👤 Player Profiles</h2>
-<p>অনুমোদিত খেলোয়াড়দের ছবি ও পরিসংখ্যান এখানে দেখা যাবে।</p>
+<h2>👤 Players</h2>
+<p>অনুমোদিত খেলোয়াড়দের প্রোফাইল ও পরিসংখ্যান এখানে দেখা যাবে।</p>
 </section>
-<section id="matches">
+
+<section id="fixtures">
 <h2>📅 Fixtures & Results</h2>
-<p>ম্যাচের সময়সূচি ও ফলাফল এখানে প্রকাশিত হবে।</p>
+<p>ম্যাচের সময়সূচি, ফলাফল ও পয়েন্ট টেবিল এখানে প্রকাশ করা হবে।</p>
 </section>
-<section id="registration">
-<h2>📝 Player Registration</h2>
-<p>অনলাইন ও অফলাইন খেলোয়াড় নিবন্ধনের ব্যবস্থা এখানে থাকবে।</p>
+
+<section style="text-align:center">
+<h2>Player Registration</h2>
+<p>MFPL-এ খেলতে চাইলে অনলাইনে আবেদন করো।</p>
+<a class="btn" href="registration.html">Register Now</a>
 </section>
+
 </main>
-<footer>© 2026 MFPL | Mohishamura Football Premier League</footer>
+
+<footer>
+<p>© 2026 MFPL - Mohishamura Football Premier League</p>
+<p>Powered by Mohishamura JRS Sporting Club</p>
+</footer>
+
 </body>
-  </html> 
+  </html>
