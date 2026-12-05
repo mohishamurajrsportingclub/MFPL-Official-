@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MFPL Player Registration</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f6f2;color:#183326;font-family:Arial,sans-serif}
+header{background:#10452d;color:white;text-align:center;padding:25px}
+main{max-width:650px;margin:25px auto;padding:22px;background:white;border-radius:14px}
+h2{color:#17633e}
+label{display:block;font-weight:bold;margin-top:15px}
+input,select,textarea{width:100%;padding:12px;margin-top:7px;border:1px solid #bbb;border-radius:7px}
+button{width:100%;padding:14px;background:#17633e;color:white;border:0;border-radius:8px;margin-top:20px}
+.note{background:#e7f3ea;padding:12px;border-radius:8px}
+#preview{width:150px;height:150px;object-fit:cover;border-radius:50%;display:none;margin-top:12px;border:3px solid #17633e}
+</style>
+</head>
+<body>
+<header>
+<h1>🏆 MFPL</h1>
+<h3>Mohishamura Football Premier League</h3>
+<p>Official Player Registration</p>
+</header>
+<main>
+<h2>⚽ Player Registration Form</h2>
+<form id="playerForm">
+
+<label>খেলোয়াড়ের পূর্ণ নাম *</label>
+<input name="name" required>
+
+<label>জন্মতারিখ *</label>
+<input type="date" name="dob" id="dob" required>
+<label>বয়স</label>
+<input id="age" readonly placeholder="স্বয়ংক্রিয়ভাবে দেখাবে">
+
+<label>খেলার পজিশন *</label>
+<select name="position" required>
+<option value="">নির্বাচন করো</option>
+<option>Goalkeeper</option>
+<option>Defender</option>
+<option>Midfielder</option>
+<option>Forward</option>
+</select>
+
+<label>পছন্দের জার্সি নম্বর</label>
+<input type="number" name="jersey" min="1" max="99">
+
+<label>পছন্দের দল</label>
+<select name="team">
+<option value="">দল নির্বাচন করো</option>
+<option>Mohishamura FC</option>
+<option>Ratankandi United</option>
+<option>Creative FC</option>
+<option>Warriors FC</option>
+<option>অন্যান্য</option>
+</select>
+
+<label>ফুটবল খেলার অভিজ্ঞতা</label>
+<textarea name="experience"></textarea>
+
+<label>খেলোয়াড়ের ছবি (300 × 300 Pixels) *</label>
+<input type="file" id="photo" accept="image/jpeg,image/png" required>
+<small>JPG/PNG, সর্বোচ্চ 2 MB। ছবি Square (1:1) হওয়া ভালো।</small>
+<img id="preview" alt="Player photo preview">
+
+<div class="note">
+Admin তথ্য যাচাই করে অনুমোদন দিলে খেলোয়াড়ের প্রোফাইল ওয়েবসাইটে প্রকাশিত হবে।
+</div>
+
+<label>
+<input type="checkbox" required style="width:auto">
+আমি দেওয়া তথ্যের সঠিকতা নিশ্চিত করছি। অপ্রাপ্তবয়স্ক হলে অভিভাবকের সম্মতি নেওয়া হয়েছে।
+</label>
+
+<button type="submit">আবেদন জমা দাও</button>
+<p id="message"></p>
+</form>
+</main>
+<footer style="text-align:center;padding:20px">© MFPL</footer>
+
+<script>
+const dob=document.getElementById('dob');
+const age=document.getElementById('age');
+dob.max=new Date().toISOString().split('T')[0];
+
+dob.addEventListener('change',()=>{
+if(!dob.value){age.value='';return;}
+const b=new Date(dob.value+'T00:00:00');
+const t=new Date();
+let y=t.getFullYear()-b.getFullYear();
+if(t.getMonth()<b.getMonth()||
+(t.getMonth()===b.getMonth()&&t.getDate()<b.getDate()))y--;
+age.value=y>=0?y+' বছর':'সঠিক জন্মতারিখ দাও';
+});
+
+document.getElementById('photo').addEventListener('change',function(){
+const f=this.files[0];
+if(!f)return;
+const msg=document.getElementById('message');
+if(!['image/jpeg','image/png'].includes(f.type)||f.size>2*1024*1024){
+msg.textContent='JPG/PNG ছবি দাও, সর্বোচ্চ 2 MB।';
+this.value='';
+document.getElementById('preview').style.display='none';
+return;
+}
+const img=document.getElementById('preview');
+img.src=URL.createObjectURL(f);
+img.style.display='block';
+});
+
+document.getElementById('playerForm').addEventListener('submit',e=>{
+e.preventDefault();
+document.getElementById('message').textContent=
+'এটি পরীক্ষামূলক ফরম। Firebase সংযোগের পর আবেদন Admin Panel-এ জমা হবে।';
+});
+</script>
+</body>
+  </html>
